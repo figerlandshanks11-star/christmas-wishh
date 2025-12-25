@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Michella!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --mery-red: #be1e2d;
+            --tree-green: #165b33;
+            --gold: #f8b229;
+            --sky: #e0f7fa;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--sky);
+            overflow-x: hidden;
+        }
+
+        /* Smooth Section Transitions */
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+            transition: all 1s ease-in-out;
+        }
+
+        .hero { background: linear-gradient(to bottom, #1a472a, #165b33); color: white; }
+        .tease { background: #fdf5e6; color: #5d4037; }
+        .wishes { background: white; color: var(--mery-red); }
+        .notes { background: #fff0f0; }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 4rem;
+            margin: 0;
+            animation: bounce 2s infinite;
+        }
+
+        .dino-img {
+            font-size: 80px;
+            margin: 20px;
+            display: inline-block;
+            animation: walk 5s linear infinite;
+        }
+
+        /* The Tease Box */
+        .age-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px dashed var(--gold);
+            max-width: 500px;
+        }
+
+        /* Wish Sticky Notes */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+        }
+
+        .note {
+            background: #fff9c4;
+            padding: 15px;
+            transform: rotate(-2deg);
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .note:nth-child(even) { transform: rotate(3deg); background: #ffecb3; }
+        .note:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+
+        /* Secret Hint */
+        .hint-footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #999;
+            cursor: help;
+        }
+
+        .hint-text {
+            display: none;
+            color: var(--tree-green);
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes walk {
+            0% { transform: translateX(-50px) rotate(0deg); }
+            50% { transform: translateX(50px) rotate(10deg); }
+            100% { transform: translateX(-50px) rotate(0deg); }
+        }
+
+        .btn {
+            background: var(--mery-red);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #961521; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Merry Christmas, Michella! 🎄</h1>
+        <p>A special surprise for my favorite (and oldest) friend.</p>
+        <a href="#tease" class="btn">Click for a truth bomb</a>
+    </section>
+
+    <section id="tease" class="tease">
+        <div class="age-card">
+            <h2>Scientific Fact #101 🦖</h2>
+            <div class="dino-img">🦕</div>
+            <p>Did you know? Carbon dating proves that Michella is actually 105% older than me.</p>
+            <p><em>"Merry Christmas to the last surviving Dinosaur!"</em></p>
+        </div>
+        <a href="#wishes" class="btn" style="background: var(--tree-green);">Okay, sorry! Click for real wishes</a>
+    </section>
+
+    <section id="wishes" class="wishes">
+        <h2>Warmest Christmas Wishes 🌟</h2>
+        <div class="notes-grid">
+            <div class="note"><b>Wish 1:</b> May your coffee be hot and your Dino-naps be long!</div>
+            <div class="note"><b>Wish 2:</b> Hoping your day is as bright as a T-Rex's roar!</div>
+            <div class="note"><b>Wish 3:</b> May Santa bring you a walking stick (cuz you're old).</div>
+            <div class="note"><b>Wish 4:</b> Sending you endless love, joy, and laughter!</div>
+        </div>
+        <a href="#notes" class="btn">Read my private notes</a>
+    </section>
+
+    <section id="notes" class="notes">
+        <h2>Special Notes for Michella ✍️</h2>
+        <p>"Even though you're ancient, you're the best friend I could ask for."</p>
+        <p>"Stay happy, stay legendary, and stay younger than you look!"</p>
+        
+        <div class="hint-footer" onmouseover="showHint()" onmouseout="hideHint()">
+            <p>Who made this masterpiece? (Hover for a hint)</p>
+            <span id="hint" class="hint-text">Built with love by A_S_H_U_T_O_S_H</span>
+        </div>
+    </section>
+
+    <script>
+        function showHint() {
+            document.getElementById('hint').style.display = 'block';
+        }
+        function hideHint() {
+            document.getElementById('hint').style.display = 'none';
+        }
+
+        // Add some simple snowflakes
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.style.position = 'fixed';
+            snow.style.top = '-10px';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.color = 'white';
+            snow.style.zIndex = '999';
+            snow.style.pointerEvents = 'none';
+            snow.innerHTML = '❄';
+            document.body.appendChild(snow);
+
+            let pos = 0;
+            const timer = setInterval(() => {
+                pos += 2;
+                snow.style.top = pos + 'px';
+                if (pos > window.innerHeight) {
+                    clearInterval(timer);
+                    snow.remove();
+                }
+            }, 20);
+        }
+        setInterval(createSnow, 200);
+    </script>
+</body>
+</html>
